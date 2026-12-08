@@ -3,6 +3,7 @@ services:
     name: smartmeet-ai
     runtime: python
     plan: free
+    region: singapore
     buildCommand: |
       python -c "import zipfile; zipfile.ZipFile('SmartMeet_AI_Public_Deploy.zip').extractall('.')"
       pip install -r SmartMeet_AI_Public_Deploy/backend/requirements.txt
@@ -12,8 +13,17 @@ services:
       - key: TOKEN_SECRET
         generateValue: true
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: smartmeet-db
+          property: connectionString
       - key: UPLOAD_DIR
         value: ./uploads
       - key: TOKEN_MINUTES
         value: "1440"
+
+databases:
+  - name: smartmeet-db
+    databaseName: smartmeet
+    user: smartmeet
+    plan: free
+    region: singapore
